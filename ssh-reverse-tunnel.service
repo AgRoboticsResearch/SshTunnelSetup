@@ -1,0 +1,23 @@
+[Unit]
+Description=SSH Reverse Tunnel to barl.space (Port 2026)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=brl
+Group=brl
+# Auto-restart configuration
+Restart=always
+RestartSec=5s
+# Maximum reliability options - Updated to port 2026
+ExecStart=/usr/bin/ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/home/brl/.ssh/known_hosts -N -R 2026:localhost:22 shenmu@barl.space
+# Resource limits
+LimitNOFILE=65536
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ssh-tunnel
+
+[Install]
+WantedBy=multi-user.target
